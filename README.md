@@ -1,82 +1,67 @@
 # Software Analysis & Documentation Portfolio
 
-A professional portfolio demonstrating software requirements engineering, business analysis, system analysis, and technical documentation through a fictional Appointment Management System.
+A practical software analysis and technical documentation portfolio built around a fictional Appointment Management System.
+
+This project demonstrates how business requirements are translated into structured system analysis, data models, workflows, and architectural designs that can guide software development.
 
 ## Project Overview
 
-This repository presents a structured collection of software analysis and documentation artifacts created around a fictional Appointment Management System.
+The Appointment Management System is designed for a multi-department organization where employees manage client appointments based on department assignments, roles, permissions, specialist availability, and working schedules.
 
-The project demonstrates how business needs can be translated into clear, structured, and actionable software requirements and technical specifications that support the software development lifecycle.
-
-It focuses on the analysis and documentation process rather than application implementation.
+The system focuses on appointment management rather than broader business operations such as billing, inventory, or medical records.
 
 ## Portfolio Objectives
 
-The main objectives of this portfolio are to demonstrate practical capabilities in:
+- Demonstrate software requirements engineering and system analysis skills.
+- Translate business needs into functional requirements and business rules.
+- Model system behavior using UML and workflow diagrams.
+- Design conceptual data models and system architecture.
+- Produce structured documentation suitable for developer handoff.
+- Establish a foundation for a future .NET implementation.
 
-- Requirements elicitation, analysis, and documentation
-- Business process analysis and modeling
-- Functional and non-functional requirements specification
-- Use case modeling and user story definition
-- System behavior and business rule analysis
-- Technical specification preparation
-- Database and API documentation
-- Development task breakdown and developer handoff
-- Structured and consistent documentation practices
+## Documentation Structure
 
-## Documentation Scope
-
-The repository covers the following documentation areas:
-
-| Area | Documentation Artifacts |
+| Directory | Description |
 |---|---|
-| Requirements Engineering | Business Requirements, Functional Requirements, Non-Functional Requirements, Requirements Traceability Matrix |
-| Business Analysis | Stakeholder Analysis, Use Cases, User Stories, Acceptance Criteria |
-| System Analysis | System Overview, Business Rules, Process Workflows, UML Diagrams |
-| Technical Documentation | Technical Design, API Specifications, Data Model, Integration Specifications |
-| Development Handoff | Feature Breakdown, Development Tasks, Definition of Done |
-| Documentation Process | Documentation Guidelines, Templates, AI-Assisted Documentation Workflow |
+| `01-requirements/` | System overview, functional requirements, and non-functional requirements. |
+| `02-system-analysis/` | Use cases, business rules, and workflow diagrams. |
+| `03-system-design/` | Entity Relationship Diagram, architecture, and access control model. |
+| `04-release-management/` | Release planning and roadmap. |
 
-## Documentation Approach
+## Key Documentation & Models
 
-The documentation follows a structured and traceable approach to ensure consistency between business requirements, system behavior, technical specifications, and development tasks.
-
-Key principles include:
-
-- Clear and unambiguous requirements
-- Consistent documentation structure
-- Traceability between requirements and implementation tasks
-- Visual representation of workflows and system interactions
-- Developer-oriented technical specifications
-- Maintainable and version-controlled documentation
-
-## Skills Demonstrated
-
-- Software Requirements Engineering
-- Business Analysis
-- System Analysis
-- Functional Specification
-- Technical Documentation
-- UML Modeling
-- Database Modeling
-- API Specification
-- Agile Requirements Management
-- Developer Handoff
+- **Requirements Engineering:** Functional and non-functional requirements.
+- **Use Case Analysis:** Actors, use cases, and system interactions.
+- **Business Rules:** Appointment scheduling, access control, cancellation, and attendance rules.
+- **Data Modeling:** Entity relationships and data structure.
+- **Workflow Modeling:** Appointment creation, rescheduling, cancellation, and completion.
+- **System Architecture:** Modular Monolith and Clean Architecture principles.
+- **Release Planning:** Version-based feature planning.
 
 ## Tools & Formats
 
-- Markdown
-- Mermaid
-- UML
-- Git & GitHub
-- OpenAPI / Swagger (where applicable)
+- Markdown for structured documentation.
+- Mermaid for diagrams rendered directly on GitHub.
+- Git and GitHub for version control and documentation management.
 
-## Disclaimer
+## Future Development
 
-This repository is an independent portfolio project based on a fictional appointment management system.
+This repository focuses on analysis and design, not software implementation.
 
-All scenarios, requirements, workflows, diagrams, and technical examples are created specifically for demonstration purposes. No confidential company information, proprietary documentation, or real customer data is included.
+A separate implementation repository is planned to demonstrate how these specifications can be translated into a working application using C# and the .NET ecosystem.
 
-## Repository Status
+## Project Scope
 
-This portfolio is continuously evolving as new documentation artifacts and analysis examples are added.
+The system is fictional and created for portfolio purposes. Its requirements and designs are independent of any confidential or proprietary systems.
+
+## Ownership
+
+All documentation and original content in this repository are created for portfolio demonstration purposes.
+
+No license is granted for reuse, modification, or redistribution without the author's permission.
+
+## Project Status
+
+**Status:** Analysis and system design in progress.
+
+The documentation will evolve as requirements, models, and architectural decisions are refined.
