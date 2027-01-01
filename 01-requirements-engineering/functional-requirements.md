@@ -60,29 +60,21 @@ Requirements are organized by functional area and assigned unique identifiers to
 | FR-023 | Authorized employees shall be able to record client attendance for appointments. | High | 1.0.0 |
 | FR-024 | The system shall distinguish between attended and missed appointments. | High | 1.0.0 |
 
-## 8. Consultation Records
+## 8. Calendar Management
 
 | ID | Requirement | Priority | Release |
 |---|---|---|---|
-| FR-025 | The assigned specialist shall be able to record consultation results associated with an appointment. | High | 1.0.0 |
-| FR-026 | Consultation records shall only be accessible to authorized specialists. | Critical | 1.0.0 |
-| FR-027 | Employees and managers without explicit specialist authorization shall not be able to access consultation records. | Critical | 1.0.0 |
+| FR-025 | The system shall provide daily, weekly, and monthly calendar views of appointments. | Medium | 1.2.0 |
+| FR-026 | Calendar data shall respect the user's department-based access permissions. | Critical | 1.2.0 |
+| FR-027 | Users shall be able to navigate between calendar periods and apply department and specialist filters. | Medium | 1.2.0 |
 
-## 9. Calendar Management
-
-| ID | Requirement | Priority | Release |
-|---|---|---|---|
-| FR-028 | The system shall provide daily, weekly, and monthly calendar views of appointments. | Medium | 1.2.0 |
-| FR-029 | Calendar data shall respect the user's department-based access permissions. | Critical | 1.2.0 |
-| FR-030 | Users shall be able to navigate between calendar periods and apply department and specialist filters. | Medium | 1.2.0 |
-
-## 10. Recurring Appointments
+## 9. Recurring Appointments
 
 | ID | Requirement | Priority | Release |
 |---|---|---|---|
-| FR-031 | Authorized employees shall be able to create recurring appointments. | Medium | 1.3.0 |
-| FR-032 | The system shall support configurable recurrence patterns and end conditions. | Medium | 1.3.0 |
-| FR-033 | Users shall be able to modify an individual occurrence or an entire recurring series. | Medium | 1.3.0 |
+| FR-028 | Authorized employees shall be able to create recurring appointments. | Medium | 1.3.0 |
+| FR-029 | The system shall support configurable recurrence patterns and end conditions. | Medium | 1.3.0 |
+| FR-030 | Users shall be able to modify an individual occurrence or an entire recurring series. | Medium | 1.3.0 |
 
 ## 11. Future Enhancements
 
