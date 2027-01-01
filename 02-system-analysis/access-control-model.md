@@ -6,21 +6,23 @@ The system uses a role-based and department-based access control model to ensure
 
 Managers have organization-wide access, while employees are restricted to their assigned departments.
 
-## 2. User Roles
+## 2. Employee Roles and Assignments
 
-### Employee
+All organizational users are employees. Doctors and specialists are not separate user types or entities.
 
-An employee is assigned to one or multiple departments and can access appointment and client information within those departments.
+Employees may have different organizational roles and responsibilities, which determine their access permissions and capabilities.
 
-### Manager
+Each employee may have:
 
-A manager has organization-wide access and can view and manage appointments and client information across all departments.
+One or more organizational roles.
 
-### Specialist
+Access to one or multiple departments.
 
-A specialist is an employee who provides one or more services within assigned departments and can be assigned to appointments.
+Qualifications to provide specific services, where applicable.
 
-Specialists are subject to the same department-level access restrictions as other employees.
+Managers have organization-wide access, while other employees are restricted to their assigned departments.
+
+Specialists are employees with the qualifications required to provide specific services and be assigned to appointments.
 
 ## 3. Access Control Rules
 
