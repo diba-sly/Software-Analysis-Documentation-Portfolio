@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
 
     USERS {
@@ -129,3 +130,4 @@ erDiagram
     SERVICES ||--o{ APPOINTMENTS_HISTORY : references
     EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : specialist
     EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : updates
+    ```
