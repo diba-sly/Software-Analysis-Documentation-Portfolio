@@ -1,6 +1,7 @@
+# Entity Relationship Diagram
+
 ```mermaid
 erDiagram
-
     USERS {
         int UniqueID PK
         string Username
@@ -22,6 +23,12 @@ erDiagram
         string Description
     }
 
+    DEPARTMENT {
+        int UniqueID PK
+        string Title
+        string Description
+    }
+
     PERMISSIONS {
         int UniqueID PK
         string Code
@@ -31,12 +38,6 @@ erDiagram
     ROLES_PERMISSIONS {
         int RoleId PK, FK
         int PermissionId PK, FK
-    }
-
-    DEPARTMENT {
-        int UniqueID PK
-        string Title
-        string Description
     }
 
     EMPLOYEES_DEPARTMENTS {
@@ -104,30 +105,20 @@ erDiagram
     }
 
     USERS ||--|| EMPLOYEES : has
-
     EMPLOYEES ||--o{ EMPLOYEES_DEPARTMENTS : assigned_to
     DEPARTMENT ||--o{ EMPLOYEES_DEPARTMENTS : has
-
     EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEE_ROLES : has
     ROLES ||--o{ EMPLOYEE_ROLES : assigned
-
     ROLES ||--o{ ROLES_PERMISSIONS : contains
     PERMISSIONS ||--o{ ROLES_PERMISSIONS : includes
-
     DEPARTMENT ||--o{ SERVICES : offers
-
     EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEE_DEPARTMENT_SERVICES : qualifies_for
     SERVICES ||--o{ EMPLOYEE_DEPARTMENT_SERVICES : assigned_to
-
     EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEES_TIME_SHIFTS : defines
-
-    CLIENTS ||--o{ APPOINTMENTS : books
+    CLIENTS ||--o{ APPOINTMENTS : has
     SERVICES ||--o{ APPOINTMENTS : involves
     EMPLOYEES ||--o{ APPOINTMENTS : specialist
     EMPLOYEES ||--o{ APPOINTMENTS : books
-
     APPOINTMENTS ||--o{ APPOINTMENTS_HISTORY : has
     SERVICES ||--o{ APPOINTMENTS_HISTORY : references
-    EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : specialist
     EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : updates
-    ```
