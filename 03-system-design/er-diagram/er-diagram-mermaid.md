@@ -1,160 +1,131 @@
-# Entity Relationship Diagram (ERD)
-
-```mermaid
 erDiagram
 
-    USER {
-        int id PK
-        string username UK
-        string password_hash
-        boolean is_active
+    USERS {
+        int UniqueID PK
+        string Username
+        string PasswordHash
+        boolean IsActive
     }
 
-    EMPLOYEE {
-        int id PK
-        int user_id FK, UK
-        string first_name
-        string last_name
-        string email
-        boolean is_active
+    EMPLOYEES {
+        int UniqueID PK
+        int UserId FK
+        string FullName
+        string Email
+        string Phone
+    }
+
+    ROLES {
+        int UniqueID PK
+        string Name
+        string Description
+    }
+
+    PERMISSIONS {
+        int UniqueID PK
+        string Code
+        string Description
+    }
+
+    ROLES_PERMISSIONS {
+        int RoleId PK, FK
+        int PermissionId PK, FK
     }
 
     DEPARTMENT {
-        int id PK
-        string name
-        string description
+        int UniqueID PK
+        string Title
+        string Description
     }
 
-    EMPLOYEE_DEPARTMENT {
-        int id PK
-        int employee_id FK
-        int department_id FK
+    EMPLOYEES_DEPARTMENTS {
+        int EmployeeId PK, FK
+        int DepartmentId PK, FK
     }
 
-    ROLE {
-        int id PK
-        string name
-        string description
+    EMPLOYEE_ROLES {
+        int EmployeeDepartmentId PK, FK
+        int RoleId PK, FK
     }
 
-    PERMISSION {
-        int id PK
-        string code UK
-        string description
+    SERVICES {
+        int UniqueID PK
+        string Title
+        string Description
+        int DepartmentId FK
     }
 
-    ROLE_PERMISSION {
-        int role_id PK, FK
-        int permission_id PK, FK
+    EMPLOYEE_DEPARTMENT_SERVICES {
+        int EmployeeDepartmentId PK, FK
+        int ServiceId PK, FK
     }
 
-    EMPLOYEE_DEPARTMENT_ROLE {
-        int employee_department_id PK, FK
-        int role_id PK, FK
+    EMPLOYEES_TIME_SHIFTS {
+        int UniqueID PK
+        int EmployeeDepartmentId FK
+        int DayOfWeek
+        time StartTime
+        time EndTime
     }
 
-    EMPLOYEE_GLOBAL_ROLE {
-        int employee_id PK, FK
-        int role_id PK, FK
+    CLIENTS {
+        int UniqueID PK
+        string FullName
+        string Email
+        string Phone
     }
 
-    SERVICE {
-        int id PK
-        int department_id FK
-        string name
-        string description
-        boolean is_active
+    APPOINTMENTS {
+        int UniqueID PK
+        int ClientId FK
+        int ServiceId FK
+        int SpecialistEmployeeId FK
+        int BookingByEmployeeId FK
+        datetime StartDateTime
+        datetime EndDateTime
+        string Status
+        string ClientAttendance
+        string CancellationReason
     }
 
-    EMPLOYEE_SERVICE {
-        int employee_department_id PK, FK
-        int service_id PK, FK
+    APPOINTMENTS_HISTORY {
+        int UniqueID PK
+        int AppointmentId FK
+        int ServiceId FK
+        int SpecialistEmployeeId FK
+        datetime StartDateTime
+        datetime EndDateTime
+        string Status
+        string ClientAttendance
+        string CancellationReason
+        datetime UpdatedDate
+        int UpdatedBy FK
     }
 
-    EMPLOYEE_WORKING_HOURS {
-        int id PK
-        int employee_department_id FK
-        int day_of_week
-        time start_time
-        time end_time
-    }
+    USERS ||--|| EMPLOYEES : has
 
-    CLIENT {
-        int id PK
-        string first_name
-        string last_name
-        string phone_number
-        string email
-    }
+    EMPLOYEES ||--o{ EMPLOYEES_DEPARTMENTS : assigned_to
+    DEPARTMENT ||--o{ EMPLOYEES_DEPARTMENTS : has
 
-    CLIENT_EXTERNAL_IDENTIFIER {
-        int id PK
-        int client_id FK
-        string identifier_type
-        string identifier_value
-        string issuing_country
-    }
+    EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEE_ROLES : has
+    ROLES ||--o{ EMPLOYEE_ROLES : assigned
 
-    APPOINTMENT {
-        int id PK
-        int client_id FK
-        int department_id FK
-        int service_id FK
-        int specialist_employee_id FK
-        int created_by_employee_id FK
-        datetime start_at
-        int duration_minutes
-        string status
-        string cancellation_reason
-        datetime created_at
-        datetime updated_at
-    }
+    ROLES ||--o{ ROLES_PERMISSIONS : contains
+    PERMISSIONS ||--o{ ROLES_PERMISSIONS : includes
 
-    APPOINTMENT_HISTORY {
-        int id PK
-        int appointment_id FK
-        int changed_by_employee_id FK
-        string requester_type
-        int requested_by_employee_id FK
-        int requested_by_client_id FK
-        string change_type
-        text old_value
-        text new_value
-        string reason
-        datetime changed_at
-    }
+    DEPARTMENT ||--o{ SERVICES : offers
 
-    USER ||--|| EMPLOYEE : has
+    EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEE_DEPARTMENT_SERVICES : qualifies_for
+    SERVICES ||--o{ EMPLOYEE_DEPARTMENT_SERVICES : assigned_to
 
-    EMPLOYEE ||--o{ EMPLOYEE_DEPARTMENT : assigned_to
-    DEPARTMENT ||--o{ EMPLOYEE_DEPARTMENT : has
+    EMPLOYEES_DEPARTMENTS ||--o{ EMPLOYEES_TIME_SHIFTS : defines
 
-    EMPLOYEE_DEPARTMENT ||--o{ EMPLOYEE_DEPARTMENT_ROLE : has
-    ROLE ||--o{ EMPLOYEE_DEPARTMENT_ROLE : assigned
+    CLIENTS ||--o{ APPOINTMENTS : books
+    SERVICES ||--o{ APPOINTMENTS : involves
+    EMPLOYEES ||--o{ APPOINTMENTS : specialist
+    EMPLOYEES ||--o{ APPOINTMENTS : books
 
-    EMPLOYEE ||--o{ EMPLOYEE_GLOBAL_ROLE : has
-    ROLE ||--o{ EMPLOYEE_GLOBAL_ROLE : assigned
-
-    ROLE ||--o{ ROLE_PERMISSION : contains
-    PERMISSION ||--o{ ROLE_PERMISSION : included_in
-
-    DEPARTMENT ||--o{ SERVICE : offers
-
-    EMPLOYEE_DEPARTMENT ||--o{ EMPLOYEE_SERVICE : qualifies_for
-    SERVICE ||--o{ EMPLOYEE_SERVICE : requires
-
-    EMPLOYEE_DEPARTMENT ||--o{ EMPLOYEE_WORKING_HOURS : defines
-
-    CLIENT ||--o{ CLIENT_EXTERNAL_IDENTIFIER : has
-
-    CLIENT ||--o{ APPOINTMENT : books
-    DEPARTMENT ||--o{ APPOINTMENT : contains
-    SERVICE ||--o{ APPOINTMENT : involves
-    EMPLOYEE ||--o{ APPOINTMENT : specialist
-    EMPLOYEE ||--o{ APPOINTMENT : creates
-
-    APPOINTMENT ||--o{ APPOINTMENT_HISTORY : has
-    EMPLOYEE ||--o{ APPOINTMENT_HISTORY : records
-    EMPLOYEE o|--o{ APPOINTMENT_HISTORY : requests
-    CLIENT o|--o{ APPOINTMENT_HISTORY : requests
-```
+    APPOINTMENTS ||--o{ APPOINTMENTS_HISTORY : has
+    SERVICES ||--o{ APPOINTMENTS_HISTORY : references
+    EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : specialist
+    EMPLOYEES ||--o{ APPOINTMENTS_HISTORY : updates
